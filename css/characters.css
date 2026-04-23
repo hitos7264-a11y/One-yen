@@ -1,0 +1,968 @@
+/* ============================================================
+   一円の奇跡 - characters.css
+   プレイヤー/敵キャラクターの表示スタイル
+   ============================================================ */
+
+/* ==================== プレイヤー表示 ==================== */
+.player-container {
+    position: absolute;
+    bottom: 18%;
+    left: 18%;
+    width: 90px;
+    height: 130px;
+    z-index: 8;
+    transform-origin: bottom center;
+    transition: transform 0.3s;
+}
+
+.player-shadow {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 14px;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.5) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: shadow-pulse 2s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes shadow-pulse {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.5; }
+    50% { transform: translateX(-50%) scale(0.85); opacity: 0.3; }
+}
+
+.player-sprite {
+    position: absolute;
+    inset: 0;
+    animation: player-idle 2.5s ease-in-out infinite;
+    z-index: 2;
+    transform-origin: bottom center;
+}
+
+.player-sprite.attacking {
+    animation: player-attack 0.4s ease-out;
+}
+
+.player-sprite.hurting {
+    animation: player-hurt 0.5s ease-in-out;
+}
+
+.player-sprite.cheering {
+    animation: player-cheer 1.2s ease-in-out;
+}
+
+/* ==================== 敵表示 ==================== */
+.enemy-container {
+    position: absolute;
+    bottom: 20%;
+    right: 15%;
+    width: 110px;
+    height: 130px;
+    z-index: 7;
+    transform-origin: bottom center;
+}
+
+.enemy-shadow {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 18px;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: shadow-pulse 2s ease-in-out infinite;
+    z-index: 1;
+}
+
+.enemy-sprite {
+    position: absolute;
+    inset: 0;
+    animation: enemy-idle 2s ease-in-out infinite;
+    z-index: 2;
+    cursor: pointer;
+}
+
+.enemy-sprite.hurting {
+    animation: enemy-hurt 0.5s ease-in-out;
+}
+
+.enemy-sprite.dying {
+    animation: enemy-death 0.8s ease-out forwards;
+}
+
+.enemy-sprite.appearing {
+    animation: enemy-appear 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.enemy-sprite.boss-appearing {
+    animation: boss-appear 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.enemy-container.boss {
+    width: 150px;
+    height: 170px;
+    right: 10%;
+    bottom: 20%;
+}
+
+.enemy-info {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.enemy-name {
+    font-size: 12px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 
+        -1px -1px 0 rgba(0, 0, 0, 1),
+        1px -1px 0 rgba(0, 0, 0, 1),
+        -1px 1px 0 rgba(0, 0, 0, 1),
+        1px 1px 0 rgba(0, 0, 0, 1),
+        0 0 8px rgba(0, 0, 0, 0.5);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.enemy-hp-bar {
+    position: relative;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.enemy-hp-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #c0392b, #e74c3c);
+    transition: width 0.3s ease-out;
+    box-shadow: 0 0 6px rgba(231, 76, 60, 0.5);
+}
+
+.enemy-hp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 8px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 1);
+    font-family: var(--font-family-pixel);
+}
+
+.enemy-container.boss .enemy-info {
+    top: -60px;
+    width: 200px;
+}
+
+.enemy-container.boss .enemy-name {
+    font-size: 14px;
+    color: #ff5050;
+    text-shadow: 
+        -1px -1px 0 rgba(0, 0, 0, 1),
+        1px -1px 0 rgba(0, 0, 0, 1),
+        -1px 1px 0 rgba(0, 0, 0, 1),
+        1px 1px 0 rgba(0, 0, 0, 1),
+        0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+/* ==================== キャラクターSVGスタイル ==================== */
+
+/* プレイヤーキャラクター（少年） */
+.char-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ==================== プレイヤーSVG用CSS ==================== */
+.player-body {
+    fill: #e8c39e; /* 肌色 */
+}
+
+.player-shirt {
+    fill: #5b9bd5; /* 青シャツ */
+}
+
+.player-shirt-dark {
+    fill: #3d7ab8;
+}
+
+.player-pants {
+    fill: #3d3d5f;
+}
+
+.player-shoes {
+    fill: #4a2d10;
+}
+
+.player-hair {
+    fill: #3a2210;
+}
+
+.player-eye {
+    fill: #1a1a2e;
+}
+
+/* 装備エフェクト */
+.player-weapon-glow {
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8));
+}
+
+/* ==================== 敵のタイプ別カラー ==================== */
+
+/* スライム系 */
+.enemy-slime-body {
+    fill: url(#slime-gradient);
+}
+
+/* ゴブリン系 */
+.enemy-goblin-skin {
+    fill: #6a8a3a;
+}
+
+.enemy-goblin-skin-dark {
+    fill: #4a6a2a;
+}
+
+/* スケルトン系 */
+.enemy-skeleton-bone {
+    fill: #f5f0e0;
+}
+
+/* ドラゴン系 */
+.enemy-dragon-scale {
+    fill: #8b0000;
+}
+
+/* ボス系 */
+.enemy-container.boss .enemy-sprite {
+    filter: drop-shadow(0 0 12px rgba(139, 0, 0, 0.8));
+}
+
+/* ==================== タイトル画面のヒーロー（SVG強化版） ==================== */
+
+/* ==================== 個別敵キャラクター（CSS描画） ==================== */
+.css-enemy {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* スライム */
+.css-slime {
+    width: 80%;
+    height: 60%;
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at 30% 30%, #7fd8a8 0%, #3eb878 60%, #2a8a55 100%);
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 
+        inset -10px -15px 20px rgba(0, 0, 0, 0.3),
+        inset 10px 15px 20px rgba(255, 255, 255, 0.4),
+        0 8px 20px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    animation: slime-squish 2s ease-in-out infinite;
+}
+
+@keyframes slime-squish {
+    0%, 100% { transform: translateX(-50%) scaleY(1) scaleX(1); }
+    50% { transform: translateX(-50%) scaleY(0.92) scaleX(1.08); }
+}
+
+.css-slime::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 15%;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.8), transparent);
+    border-radius: 50%;
+    filter: blur(4px);
+}
+
+.css-slime::after {
+    content: '';
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 20%;
+}
+
+.css-slime-face {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 30%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.css-slime-eye {
+    width: 16%;
+    height: 50%;
+    background: #1a1a2e;
+    border-radius: 50%;
+    position: relative;
+}
+
+.css-slime-eye::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 15%;
+    width: 40%;
+    height: 40%;
+    background: white;
+    border-radius: 50%;
+}
+
+.css-slime-mouth {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20%;
+    height: 10%;
+    border-bottom: 3px solid #1a1a2e;
+    border-radius: 50%;
+}
+
+/* ゴブリン */
+.css-goblin {
+    width: 70%;
+    height: 80%;
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.css-goblin-body {
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    width: 60%;
+    height: 50%;
+    background: linear-gradient(180deg, #7a9a4a 0%, #5a7a3a 100%);
+    border-radius: 20px 20px 10px 10px;
+    box-shadow: inset -4px -4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.css-goblin-head {
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 55%;
+    background: linear-gradient(180deg, #8aaa5a 0%, #6a8a3a 100%);
+    border-radius: 45% 45% 40% 40%;
+    box-shadow: inset -4px -4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.css-goblin-ear-l,
+.css-goblin-ear-r {
+    position: absolute;
+    top: 20%;
+    width: 20%;
+    height: 25%;
+    background: #6a8a3a;
+    border-radius: 50% 50% 0 50%;
+}
+
+.css-goblin-ear-l {
+    left: -5%;
+    transform: rotate(-30deg);
+}
+
+.css-goblin-ear-r {
+    right: -5%;
+    transform: rotate(30deg) scaleX(-1);
+}
+
+.css-goblin-eye-l,
+.css-goblin-eye-r {
+    position: absolute;
+    top: 35%;
+    width: 12%;
+    height: 10%;
+    background: #ffcc00;
+    border-radius: 50%;
+    box-shadow: 0 0 4px rgba(255, 204, 0, 0.8);
+}
+
+.css-goblin-eye-l { left: 25%; }
+.css-goblin-eye-r { right: 25%; }
+
+.css-goblin-mouth {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 12%;
+    background: #1a1a1a;
+    border-radius: 0 0 50% 50%;
+}
+
+.css-goblin-tooth-l,
+.css-goblin-tooth-r {
+    position: absolute;
+    top: 0;
+    width: 20%;
+    height: 50%;
+    background: white;
+}
+
+.css-goblin-tooth-l { left: 20%; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.css-goblin-tooth-r { right: 20%; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+/* コウモリ */
+.css-bat {
+    width: 90%;
+    height: 60%;
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bat-flap 0.6s ease-in-out infinite;
+}
+
+@keyframes bat-flap {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+.css-bat-body {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 55%;
+    background: linear-gradient(180deg, #3a2a4a 0%, #1a0a2a 100%);
+    border-radius: 50%;
+}
+
+.css-bat-head {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35%;
+    height: 40%;
+    background: linear-gradient(180deg, #4a3a5a 0%, #2a1a3a 100%);
+    border-radius: 50% 50% 40% 40%;
+}
+
+.css-bat-ear-l,
+.css-bat-ear-r {
+    position: absolute;
+    top: -30%;
+    width: 30%;
+    height: 50%;
+    background: #2a1a3a;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.css-bat-ear-l { left: 5%; }
+.css-bat-ear-r { right: 5%; }
+
+.css-bat-eye-l,
+.css-bat-eye-r {
+    position: absolute;
+    top: 50%;
+    width: 20%;
+    height: 20%;
+    background: #ff0000;
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255, 0, 0, 0.8);
+}
+
+.css-bat-eye-l { left: 20%; }
+.css-bat-eye-r { right: 20%; }
+
+.css-bat-wing-l,
+.css-bat-wing-r {
+    position: absolute;
+    top: 20%;
+    width: 40%;
+    height: 60%;
+    background: linear-gradient(180deg, #3a2a4a 0%, #1a0a2a 100%);
+    transform-origin: 0 50%;
+    animation: wing-flap 0.3s ease-in-out infinite;
+}
+
+.css-bat-wing-l {
+    left: -10%;
+    clip-path: polygon(100% 0, 100% 100%, 0 80%, 30% 60%, 0 40%, 30% 20%, 0 0);
+    transform-origin: 100% 50%;
+}
+
+.css-bat-wing-r {
+    right: -10%;
+    clip-path: polygon(0 0, 0 100%, 100% 80%, 70% 60%, 100% 40%, 70% 20%, 100% 0);
+}
+
+@keyframes wing-flap {
+    0%, 100% { transform: scaleY(1) rotateZ(0deg); }
+    50% { transform: scaleY(0.6) rotateZ(-10deg); }
+}
+
+/* スケルトン */
+.css-skeleton {
+    width: 60%;
+    height: 95%;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.css-skel-skull {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 40%;
+    background: linear-gradient(180deg, #f5f0e0 0%, #d5d0c0 100%);
+    border-radius: 45% 45% 40% 40%;
+    box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.css-skel-eye-l,
+.css-skel-eye-r {
+    position: absolute;
+    top: 40%;
+    width: 22%;
+    height: 30%;
+    background: #000;
+    border-radius: 50%;
+    box-shadow: inset 0 0 6px rgba(255, 0, 0, 0.8);
+}
+
+.css-skel-eye-l { left: 18%; }
+.css-skel-eye-r { right: 18%; }
+
+.css-skel-body {
+    position: absolute;
+    top: 40%;
+    left: 30%;
+    width: 40%;
+    height: 40%;
+    background: linear-gradient(180deg, #e5e0d0, #c5c0b0);
+    border-radius: 10px;
+}
+
+.css-skel-ribs {
+    position: absolute;
+    top: 5px;
+    left: 10%;
+    right: 10%;
+    height: 70%;
+    background-image: 
+        linear-gradient(180deg, transparent 0%, transparent 15%, #8a8a7a 15%, #8a8a7a 25%, transparent 25%),
+        linear-gradient(180deg, transparent 30%, #8a8a7a 30%, #8a8a7a 40%, transparent 40%),
+        linear-gradient(180deg, transparent 45%, #8a8a7a 45%, #8a8a7a 55%, transparent 55%),
+        linear-gradient(180deg, transparent 60%, #8a8a7a 60%, #8a8a7a 70%, transparent 70%);
+}
+
+.css-skel-leg-l,
+.css-skel-leg-r {
+    position: absolute;
+    bottom: 0;
+    width: 15%;
+    height: 25%;
+    background: linear-gradient(180deg, #e5e0d0, #c5c0b0);
+    border-radius: 4px;
+}
+
+.css-skel-leg-l { left: 35%; }
+.css-skel-leg-r { right: 35%; }
+
+/* ドラゴン */
+.css-dragon {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.css-dragon-body {
+    position: absolute;
+    bottom: 5%;
+    left: 20%;
+    width: 70%;
+    height: 50%;
+    background: linear-gradient(180deg, #c71030 0%, #7a0510 100%);
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 
+        inset -6px -6px 12px rgba(0, 0, 0, 0.4),
+        0 6px 16px rgba(139, 0, 0, 0.4);
+}
+
+.css-dragon-head {
+    position: absolute;
+    top: 5%;
+    left: 25%;
+    width: 55%;
+    height: 45%;
+    background: linear-gradient(180deg, #dc1838 0%, #8a0518 100%);
+    border-radius: 40% 40% 30% 30%;
+    box-shadow: inset -4px -4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.css-dragon-horn-l,
+.css-dragon-horn-r {
+    position: absolute;
+    top: -30%;
+    width: 18%;
+    height: 40%;
+    background: linear-gradient(180deg, #fff4a3, #b8860b);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.css-dragon-horn-l { left: 15%; transform: rotate(-15deg); }
+.css-dragon-horn-r { right: 15%; transform: rotate(15deg); }
+
+.css-dragon-eye-l,
+.css-dragon-eye-r {
+    position: absolute;
+    top: 40%;
+    width: 15%;
+    height: 20%;
+    background: #ffcc00;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 200, 0, 0.9);
+    animation: dragon-eye-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes dragon-eye-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 200, 0, 0.9); }
+    50% { box-shadow: 0 0 20px rgba(255, 100, 0, 1); }
+}
+
+.css-dragon-eye-l { left: 20%; }
+.css-dragon-eye-r { right: 20%; }
+
+.css-dragon-mouth {
+    position: absolute;
+    bottom: 10%;
+    left: 30%;
+    width: 40%;
+    height: 20%;
+    background: #1a0000;
+    border-radius: 0 0 50% 50%;
+}
+
+.css-dragon-tooth {
+    position: absolute;
+    top: 0;
+    width: 15%;
+    height: 40%;
+    background: white;
+}
+
+.css-dragon-tooth.t1 { left: 10%; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.css-dragon-tooth.t2 { left: 40%; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.css-dragon-tooth.t3 { right: 10%; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+.css-dragon-wing-l,
+.css-dragon-wing-r {
+    position: absolute;
+    top: 20%;
+    width: 40%;
+    height: 45%;
+    background: linear-gradient(180deg, #7a0510 0%, #3a0005 100%);
+    animation: dragon-wing-flap 1s ease-in-out infinite;
+}
+
+.css-dragon-wing-l {
+    left: -20%;
+    clip-path: polygon(100% 0, 100% 100%, 0 70%, 20% 50%, 0 30%);
+    transform-origin: 100% 50%;
+}
+
+.css-dragon-wing-r {
+    right: -20%;
+    clip-path: polygon(0 0, 0 100%, 100% 70%, 80% 50%, 100% 30%);
+    transform-origin: 0 50%;
+}
+
+@keyframes dragon-wing-flap {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.85); }
+}
+
+/* スライム強化版 - キング */
+.css-slime-king {
+    width: 95%;
+    height: 75%;
+}
+
+.css-slime-king .css-slime {
+    background: radial-gradient(ellipse at 30% 30%, #f39c12 0%, #e67e22 40%, #d35400 100%);
+    box-shadow: 
+        inset -10px -15px 20px rgba(0, 0, 0, 0.3),
+        inset 10px 15px 20px rgba(255, 255, 255, 0.4),
+        0 0 30px rgba(243, 156, 18, 0.6),
+        0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.css-crown {
+    position: absolute;
+    top: -15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%;
+    height: 25%;
+    background: linear-gradient(180deg, #ffd700 0%, #b8860b 100%);
+    clip-path: polygon(0 100%, 15% 30%, 30% 60%, 50% 20%, 70% 60%, 85% 30%, 100% 100%);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+/* ==================== プレイヤーのCSSキャラ ==================== */
+.css-player {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.css-player-head {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45%;
+    height: 32%;
+    background: linear-gradient(180deg, #f0d0a0 0%, #d8b888 100%);
+    border-radius: 50% 50% 45% 45%;
+    z-index: 3;
+}
+
+.css-player-hair {
+    position: absolute;
+    top: -10%;
+    left: -5%;
+    width: 110%;
+    height: 55%;
+    background: linear-gradient(180deg, #4a2a10 0%, #2a1408 100%);
+    border-radius: 60% 60% 40% 40%;
+    clip-path: polygon(0 60%, 15% 30%, 30% 50%, 45% 20%, 55% 20%, 70% 50%, 85% 30%, 100% 60%, 100% 100%, 0 100%);
+}
+
+.css-player-eye-l,
+.css-player-eye-r {
+    position: absolute;
+    top: 55%;
+    width: 10%;
+    height: 12%;
+    background: #1a1a2e;
+    border-radius: 50%;
+}
+
+.css-player-eye-l { left: 22%; }
+.css-player-eye-r { right: 22%; }
+
+.css-player-cheek-l,
+.css-player-cheek-r {
+    position: absolute;
+    top: 70%;
+    width: 10%;
+    height: 8%;
+    background: rgba(255, 150, 150, 0.5);
+    border-radius: 50%;
+}
+
+.css-player-cheek-l { left: 15%; }
+.css-player-cheek-r { right: 15%; }
+
+.css-player-mouth {
+    position: absolute;
+    bottom: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15%;
+    height: 8%;
+    border-bottom: 2px solid #4a2a10;
+    border-radius: 50%;
+}
+
+.css-player-body {
+    position: absolute;
+    top: 34%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 35%;
+    background: linear-gradient(180deg, #5b9bd5 0%, #3d7ab8 100%);
+    border-radius: 25% 25% 20% 20% / 30% 30% 20% 20%;
+    z-index: 2;
+    box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.css-player-arm-l,
+.css-player-arm-r {
+    position: absolute;
+    top: 38%;
+    width: 12%;
+    height: 32%;
+    background: linear-gradient(180deg, #5b9bd5 0%, #3d7ab8 100%);
+    border-radius: 6px;
+    z-index: 1;
+}
+
+.css-player-arm-l {
+    left: 15%;
+    transform-origin: top center;
+    animation: arm-sway-l 2.5s ease-in-out infinite;
+}
+
+.css-player-arm-r {
+    right: 15%;
+    transform-origin: top center;
+    animation: arm-sway-r 2.5s ease-in-out infinite;
+}
+
+@keyframes arm-sway-l {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-5deg); }
+}
+
+@keyframes arm-sway-r {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.css-player-hand-l,
+.css-player-hand-r {
+    position: absolute;
+    bottom: -15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 30%;
+    background: #f0d0a0;
+    border-radius: 50%;
+}
+
+.css-player-leg-l,
+.css-player-leg-r {
+    position: absolute;
+    bottom: 2%;
+    width: 14%;
+    height: 30%;
+    background: linear-gradient(180deg, #3d3d5f 0%, #2d2d4f 100%);
+    border-radius: 6px;
+    z-index: 1;
+}
+
+.css-player-leg-l { left: 30%; }
+.css-player-leg-r { right: 30%; }
+
+.css-player-shoe-l,
+.css-player-shoe-r {
+    position: absolute;
+    bottom: -5%;
+    left: -10%;
+    width: 130%;
+    height: 25%;
+    background: #4a2d10;
+    border-radius: 30% 50% 20% 20%;
+}
+
+.css-player-shoe-r {
+    left: auto;
+    right: -10%;
+    transform: scaleX(-1);
+}
+
+/* ==================== 装備武器表示 ==================== */
+.player-weapon {
+    position: absolute;
+    bottom: 30%;
+    right: -10%;
+    width: 40%;
+    height: 50%;
+    z-index: 4;
+    transform-origin: bottom center;
+    animation: weapon-idle 2.5s ease-in-out infinite;
+}
+
+@keyframes weapon-idle {
+    0%, 100% { transform: rotate(15deg); }
+    50% { transform: rotate(20deg); }
+}
+
+.player-sprite.attacking .player-weapon {
+    animation: weapon-swing 0.4s ease-out;
+}
+
+@keyframes weapon-swing {
+    0% { transform: rotate(15deg); }
+    30% { transform: rotate(-80deg); }
+    70% { transform: rotate(40deg); }
+    100% { transform: rotate(15deg); }
+}
+
+.weapon-sword {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 0%, transparent 30%, #c0c0c0 30%, #f0f0f0 40%, #c0c0c0 50%, #8a8a8a 70%, #5a4028 72%, #8b5a2b 75%, #5a4028 100%);
+    clip-path: polygon(40% 0%, 60% 0%, 60% 30%, 70% 35%, 70% 72%, 85% 72%, 85% 80%, 15% 80%, 15% 72%, 30% 72%, 30% 35%, 40% 30%);
+}
+
+.weapon-staff {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, 
+        #ff6b9d 0%, #ff6b9d 15%, 
+        #5a4028 15%, #8b5a2b 100%);
+    clip-path: polygon(45% 0%, 55% 0%, 55% 15%, 65% 15%, 65% 20%, 55% 20%, 55% 100%, 45% 100%, 45% 20%, 35% 20%, 35% 15%, 45% 15%);
+    filter: drop-shadow(0 0 8px rgba(255, 107, 157, 0.6));
+}
+
+/* ==================== ヒット＆被ダメージ用エフェクト ==================== */
+.enemy-sprite::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0) 0%, transparent 70%);
+    pointer-events: none;
+    transition: background 0.1s;
+}
+
+.enemy-sprite.hit-flash::after {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, transparent 70%);
+    animation: hit-flash 0.2s ease-out;
+}
+
+@keyframes hit-flash {
+    0% { background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, transparent 70%); }
+    100% { background: radial-gradient(circle, rgba(255, 255, 255, 0) 0%, transparent 70%); }
+}

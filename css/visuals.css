@@ -1,0 +1,730 @@
+/* ============================================================
+   一円の奇跡 - effects.css
+   ビジュアルエフェクト（パーティクル、光、魔法など）
+   ============================================================ */
+
+/* ==================== 星空エフェクト ==================== */
+.splash-stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.8;
+}
+
+.splash-stars::before,
+.splash-stars::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(1px 1px at 40px 70px, white, transparent),
+        radial-gradient(1.5px 1.5px at 50px 160px, white, transparent),
+        radial-gradient(2px 2px at 90px 40px, white, transparent),
+        radial-gradient(1px 1px at 130px 80px, white, transparent),
+        radial-gradient(1.5px 1.5px at 160px 120px, white, transparent),
+        radial-gradient(1px 1px at 200px 50px, white, transparent),
+        radial-gradient(2px 2px at 220px 170px, white, transparent),
+        radial-gradient(1px 1px at 260px 30px, white, transparent),
+        radial-gradient(1.5px 1.5px at 290px 120px, white, transparent),
+        radial-gradient(2px 2px at 320px 70px, white, transparent),
+        radial-gradient(1px 1px at 350px 150px, white, transparent),
+        radial-gradient(1.5px 1.5px at 380px 90px, white, transparent),
+        radial-gradient(1px 1px at 410px 40px, white, transparent),
+        radial-gradient(2px 2px at 440px 130px, white, transparent);
+    background-repeat: repeat;
+    background-size: 460px 200px;
+    animation: star-twinkle 4s linear infinite;
+}
+
+.splash-stars::after {
+    background-position: 50px 100px;
+    animation-duration: 7s;
+    animation-direction: reverse;
+}
+
+@keyframes star-twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* ==================== キラキラスパークル ==================== */
+.title-bg-sparkles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.title-bg-sparkles::before,
+.title-bg-sparkles::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+        radial-gradient(circle at 15% 25%, rgba(255, 215, 0, 0.8) 0%, transparent 3%),
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.9) 0%, transparent 2%),
+        radial-gradient(circle at 45% 70%, rgba(255, 215, 0, 0.6) 0%, transparent 3%),
+        radial-gradient(circle at 70% 50%, rgba(255, 255, 255, 0.7) 0%, transparent 2%),
+        radial-gradient(circle at 25% 85%, rgba(255, 215, 0, 0.8) 0%, transparent 3%),
+        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.6) 0%, transparent 2%);
+    animation: sparkle-twinkle 3s ease-in-out infinite;
+}
+
+.title-bg-sparkles::after {
+    animation-delay: -1.5s;
+    animation-duration: 4s;
+    transform: scale(1.5) rotate(45deg);
+}
+
+@keyframes sparkle-twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ==================== スプラッシュパーティクル ==================== */
+.splash-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.splash-particles::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, rgba(255, 215, 0, 0.8), transparent),
+        radial-gradient(3px 3px at 80% 30%, rgba(255, 215, 0, 0.6), transparent),
+        radial-gradient(2px 2px at 30% 70%, rgba(255, 215, 0, 0.7), transparent),
+        radial-gradient(4px 4px at 60% 80%, rgba(255, 215, 0, 0.5), transparent),
+        radial-gradient(2px 2px at 90% 60%, rgba(255, 215, 0, 0.8), transparent);
+    animation: floating-particles 8s linear infinite;
+}
+
+@keyframes floating-particles {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100px); }
+}
+
+/* ==================== 雲エフェクト ==================== */
+.title-clouds {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    filter: blur(2px);
+}
+
+.cloud-1 {
+    width: 120px;
+    height: 40px;
+    top: 15%;
+    left: -120px;
+    animation: cloud-drift 30s linear infinite;
+}
+
+.cloud-2 {
+    width: 180px;
+    height: 50px;
+    top: 40%;
+    left: -180px;
+    animation: cloud-drift 45s linear infinite 10s;
+}
+
+.cloud-3 {
+    width: 140px;
+    height: 45px;
+    top: 65%;
+    left: -140px;
+    animation: cloud-drift 35s linear infinite 20s;
+}
+
+@keyframes cloud-drift {
+    to { left: calc(100% + 200px); }
+}
+
+/* ==================== オーラエフェクト ==================== */
+.aura-effect {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, transparent 70%);
+    animation: aura-pulse 2s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes aura-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% { 
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* ==================== 攻撃エフェクト ==================== */
+.slash-effect {
+    position: absolute;
+    width: 150px;
+    height: 8px;
+    background: linear-gradient(90deg, transparent, white, transparent);
+    pointer-events: none;
+    z-index: 18;
+    opacity: 0;
+    filter: blur(1px);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+.slash-effect.active {
+    animation: slash-anim 0.3s ease-out forwards;
+}
+
+@keyframes slash-anim {
+    0% { 
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(-30deg) scaleX(0);
+    }
+    30% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-30deg) scaleX(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(-30deg) scaleX(1.3);
+    }
+}
+
+/* ==================== ヒットエフェクト ==================== */
+.hit-effect {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    pointer-events: none;
+    z-index: 19;
+}
+
+.hit-effect-star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80px;
+    height: 80px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(255, 215, 0, 0.8) 30%, transparent 70%);
+    clip-path: polygon(
+        50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+        50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+    );
+    animation: hit-star 0.5s ease-out forwards;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+}
+
+@keyframes hit-star {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2) rotate(90deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(0.5) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+.hit-effect-burst {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, transparent 40%);
+    animation: hit-burst 0.3s ease-out forwards;
+}
+
+@keyframes hit-burst {
+    0% {
+        opacity: 1;
+        transform: scale(0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(2);
+    }
+}
+
+/* ==================== 魔法サークル ==================== */
+.magic-circle {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+    z-index: 16;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.magic-circle-outer, .magic-circle-middle, .magic-circle-inner {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(255, 215, 0, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.magic-circle-middle {
+    inset: 20px;
+    border-color: rgba(255, 255, 255, 0.6);
+    animation: magic-spin-reverse 3s linear infinite;
+}
+
+.magic-circle-inner {
+    inset: 40px;
+    border-color: rgba(255, 215, 0, 0.8);
+    border-style: dashed;
+    animation: magic-spin 2s linear infinite;
+}
+
+.magic-circle-outer {
+    animation: magic-spin 4s linear infinite;
+    border-style: dotted;
+    border-width: 3px;
+}
+
+@keyframes magic-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes magic-spin-reverse {
+    to { transform: rotate(-360deg); }
+}
+
+.magic-circle.active {
+    animation: magic-circle-appear 0.8s ease-out;
+}
+
+@keyframes magic-circle-appear {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(180deg);
+    }
+}
+
+/* ==================== 雷エフェクト ==================== */
+.lightning-bolt {
+    position: absolute;
+    width: 4px;
+    background: linear-gradient(180deg, 
+        rgba(255, 255, 255, 1) 0%,
+        rgba(100, 200, 255, 1) 50%,
+        rgba(50, 100, 255, 0.5) 100%);
+    box-shadow: 0 0 10px rgba(100, 200, 255, 0.8), 0 0 20px rgba(100, 200, 255, 0.5);
+    pointer-events: none;
+    z-index: 18;
+    filter: blur(1px);
+    animation: lightning-flash 0.3s ease-out forwards;
+}
+
+@keyframes lightning-flash {
+    0%, 100% { opacity: 0; }
+    20%, 40% { opacity: 1; }
+    60% { opacity: 0.3; }
+    80% { opacity: 0.8; }
+}
+
+/* ==================== 炎エフェクト ==================== */
+.fire-effect {
+    position: absolute;
+    pointer-events: none;
+    z-index: 17;
+}
+
+.fire-particle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, 
+        rgba(255, 255, 0, 1) 0%, 
+        rgba(255, 150, 0, 0.9) 40%, 
+        rgba(255, 50, 0, 0.6) 70%, 
+        transparent 100%);
+    border-radius: 50%;
+    filter: blur(2px);
+    mix-blend-mode: screen;
+    animation: fire-rise 1s ease-out forwards;
+}
+
+@keyframes fire-rise {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx, 0), -60px) scale(0.3);
+    }
+}
+
+/* ==================== 氷エフェクト ==================== */
+.ice-effect {
+    position: absolute;
+    pointer-events: none;
+    z-index: 17;
+}
+
+.ice-crystal {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: linear-gradient(135deg, 
+        rgba(200, 240, 255, 1) 0%, 
+        rgba(100, 180, 255, 0.8) 100%);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    filter: drop-shadow(0 0 8px rgba(100, 200, 255, 1));
+    animation: ice-spread 0.8s ease-out forwards;
+}
+
+@keyframes ice-spread {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(var(--dx, 0), var(--dy, 0)) rotate(180deg) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx, 0), var(--dy, 0)) rotate(360deg) scale(0.8);
+    }
+}
+
+/* ==================== 聖光エフェクト ==================== */
+.holy-effect {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 17;
+    opacity: 0;
+}
+
+.holy-effect.active {
+    animation: holy-bright 1s ease-out forwards;
+}
+
+.holy-rays {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg, rgba(255, 255, 200, 0.8) 10deg, transparent 20deg,
+        transparent 60deg, rgba(255, 255, 200, 0.8) 70deg, transparent 80deg,
+        transparent 120deg, rgba(255, 255, 200, 0.8) 130deg, transparent 140deg,
+        transparent 180deg, rgba(255, 255, 200, 0.8) 190deg, transparent 200deg,
+        transparent 240deg, rgba(255, 255, 200, 0.8) 250deg, transparent 260deg,
+        transparent 300deg, rgba(255, 255, 200, 0.8) 310deg, transparent 320deg,
+        transparent 360deg
+    );
+    animation: holy-spin 2s linear infinite;
+    mix-blend-mode: screen;
+}
+
+@keyframes holy-bright {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes holy-spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ==================== 経験値オーブ ==================== */
+.exp-orb {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, 
+        rgba(150, 255, 150, 1) 0%, 
+        rgba(46, 204, 113, 0.8) 50%, 
+        transparent 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(46, 204, 113, 0.8);
+    pointer-events: none;
+    z-index: 16;
+    filter: blur(0.5px);
+    animation: exp-orb-fly 1.2s cubic-bezier(0.5, -0.5, 0.5, 1.5) forwards;
+}
+
+@keyframes exp-orb-fly {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(var(--mx, -50px), var(--my, -100px)) scale(1.3);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx, -150px), var(--ty, -250px)) scale(0.3);
+    }
+}
+
+/* ==================== コインオーブ ==================== */
+.coin-orb {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, 
+        #fff4a3 0%, 
+        #ffd700 40%, 
+        #b8860b 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 1), inset 0 -2px 4px rgba(139, 69, 19, 0.5);
+    pointer-events: none;
+    z-index: 16;
+    animation: coin-orb-fly 1.5s cubic-bezier(0.5, -0.5, 0.5, 1.5) forwards;
+    font-size: 10px;
+    color: #5a4000;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-family-pixel);
+}
+
+.coin-orb::before { content: '¥'; }
+
+@keyframes coin-orb-fly {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    30% {
+        transform: translate(var(--mx, -40px), var(--my, -80px)) scale(1.2) rotate(180deg);
+    }
+    70% {
+        transform: translate(var(--mx, -40px), var(--my, -80px)) scale(1) rotate(540deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx, -150px), var(--ty, -300px)) scale(0.3) rotate(720deg);
+    }
+}
+
+/* ==================== ゲージ増加の光 ==================== */
+.gauge-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    animation: gauge-glow-sweep 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes gauge-glow-sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+/* ==================== ブラーエフェクト ==================== */
+.blur-bg {
+    filter: blur(4px);
+    transition: filter 0.3s;
+}
+
+/* ==================== 勝利の光線 ==================== */
+.victory-rays {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 400px;
+    height: 400px;
+    transform: translate(-50%, -50%);
+    background: conic-gradient(
+        from 0deg,
+        transparent, rgba(255, 215, 0, 0.4), transparent,
+        transparent, rgba(255, 215, 0, 0.4), transparent,
+        transparent, rgba(255, 215, 0, 0.4), transparent,
+        transparent, rgba(255, 215, 0, 0.4), transparent
+    );
+    animation: victory-rays-spin 4s linear infinite;
+    pointer-events: none;
+    opacity: 0.6;
+    mix-blend-mode: screen;
+}
+
+@keyframes victory-rays-spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ==================== ガチャ演出 ==================== */
+.gacha-animation-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: background-color 0.5s;
+}
+
+.gacha-animation-overlay.active {
+    display: flex;
+    background: rgba(0, 0, 0, 0.95);
+}
+
+.gacha-animation-content {
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+}
+
+.gacha-ball-spin {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    background: radial-gradient(circle at 30% 30%, white, rgba(255, 215, 0, 0.8), rgba(155, 89, 182, 0.8));
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.8), inset 0 -10px 20px rgba(0, 0, 0, 0.3);
+    animation: gacha-ball-spin 1.5s ease-in-out infinite;
+    position: relative;
+}
+
+.gacha-ball-spin::before {
+    content: '?';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes gacha-ball-spin {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(90deg); }
+    50% { transform: scale(1) rotate(180deg); }
+    75% { transform: scale(1.1) rotate(270deg); }
+}
+
+.gacha-reveal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: gacha-reveal-anim 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes gacha-reveal-anim {
+    0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+    60% { transform: scale(1.3) rotate(20deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.gacha-result-icon {
+    width: 140px;
+    height: 140px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    position: relative;
+}
+
+.gacha-result-rarity {
+    font-family: var(--font-family-retro);
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-shadow: 
+        -2px -2px 0 rgba(0, 0, 0, 1),
+        2px -2px 0 rgba(0, 0, 0, 1),
+        -2px 2px 0 rgba(0, 0, 0, 1),
+        2px 2px 0 rgba(0, 0, 0, 1);
+}
+
+.gacha-result-name {
+    font-size: 20px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 1);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.gacha-tap-continue {
+    margin-top: 20px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* ==================== コイン落下エフェクト ==================== */
+.coin-rain-container {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 25;
+}
+
+.coin-rain {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle at 30% 30%, #fff4a3, #ffd700 50%, #b8860b);
+    border-radius: 50%;
+    box-shadow: inset 0 -3px 6px rgba(139, 69, 19, 0.5), 0 0 8px rgba(255, 215, 0, 0.6);
+    animation: coin-fall 2s linear infinite;
+    top: -30px;
+}
+
+@keyframes coin-fall {
+    0% {
+        transform: translateY(0) rotate(0deg) rotateY(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg) rotateY(720deg);
+        opacity: 0.3;
+    }
+}

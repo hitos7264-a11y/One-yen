@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0a0a1a">
+    <meta name="description" content="一円の奇跡 ～Penny Hero's Journey～ たった一円から始まる感動の冒険">
+    <title>一円の奇跡 ～Penny Hero's Journey～</title>
+    
+    <!-- プリロード -->
+    <link rel="preload" href="css/base.css" as="style">
+    <link rel="preload" href="css/layout.css" as="style">
+    <link rel="preload" href="css/components.css" as="style">
+    <link rel="preload" href="css/animations.css" as="style">
+    <link rel="preload" href="css/visuals.css" as="style">
+    <link rel="preload" href="css/screens.css" as="style">
+    <link rel="preload" href="css/characters.css" as="style">
+    
+    <!-- フォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Press+Start+2P&family=Noto+Serif+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- ゲームCSS -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/visuals.css">
+    <link rel="stylesheet" href="css/screens.css">
+    <link rel="stylesheet" href="css/characters.css">
+    <link rel="stylesheet" href="css/effects-fx.css">
+    <link rel="stylesheet" href="css/pc-frame.css">
+</head>
+<body>
+    <!-- モバイル推奨メッセージ（PC用） -->
+    <div id="desktop-notice" class="desktop-notice">
+        <div class="desktop-notice-inner">
+            <div class="phone-frame">
+                <div class="phone-screen-preview">
+                    <div class="phone-preview-content">
+                        <div class="preview-title">一円の奇跡</div>
+                        <div class="preview-subtitle">Penny Hero's Journey</div>
+                        <div class="preview-coin">¥1</div>
+                    </div>
+                </div>
+            </div>
+            <h2>📱 スマホ専用ゲーム</h2>
+            <p>このゲームはスマートフォン向けに<br>完全特化設計されています</p>
+            <p class="small">PCでプレイする場合、ブラウザ幅を<br>480px以下にしてお楽しみください</p>
+            <button id="force-play-btn" class="force-play-btn">それでもプレイする</button>
+        </div>
+    </div>
+
+    <!-- PC専用サイドパネル（PCプレイ時のみ表示） -->
+    <aside class="pc-side-info left" aria-hidden="true">
+        <h3>🪙 一円の奇跡</h3>
+        <p>たった一円から始まる<br>感動の2D RPGクリッカー</p>
+        <p class="tip">📱 スマホ推奨</p>
+        <p class="tip">🎮 片手タップ操作</p>
+        <p class="tip">⚔️ 45ステージ</p>
+    </aside>
+    <aside class="pc-side-info right" aria-hidden="true">
+        <h3>✨ 操作ヒント</h3>
+        <p>敵を<strong style="color:#ffd700">タップ</strong>して攻撃</p>
+        <p>連続タップで<strong style="color:#ff7070">コンボ</strong>発動</p>
+        <p>スキルで強力な一撃！</p>
+        <p class="tip">Lv.5 電撃解放</p>
+        <p class="tip">Lv.10 炎解放</p>
+        <p class="tip">Lv.15 氷結解放</p>
+        <p class="tip">Lv.25 聖光解放</p>
+    </aside>
+
+    <!-- ゲームコンテナ（スマホサイズ） -->
+    <div id="game-container" class="game-container">
+        
+        <!-- ========== スプラッシュ画面 ========== -->
+        <div id="splash-screen" class="screen splash-screen active">
+            <div class="splash-bg">
+                <div class="splash-stars"></div>
+                <div class="splash-particles"></div>
+            </div>
+            <div class="splash-content">
+                <div class="splash-coin-container">
+                    <div class="splash-coin">
+                        <div class="splash-coin-inner">¥1</div>
+                        <div class="splash-coin-glow"></div>
+                    </div>
+                </div>
+                <h1 class="splash-title">
+                    <span class="splash-title-jp">一円の奇跡</span>
+                    <span class="splash-title-en">Penny Hero's Journey</span>
+                </h1>
+                <div class="splash-loading">
+                    <div class="splash-loading-bar">
+                        <div class="splash-loading-fill"></div>
+                    </div>
+                    <div class="splash-loading-text">Loading... <span id="loading-percent">0</span>%</div>
+                </div>
+                <div class="splash-subtitle">たった一円から始まる<br>感動の大冒険</div>
+            </div>
+        </div>
+
+        <!-- ========== タイトル画面 ========== -->
+        <div id="title-screen" class="screen title-screen">
+            <div class="title-bg">
+                <div class="title-bg-gradient"></div>
+                <div class="title-bg-sparkles"></div>
+                <div class="title-clouds">
+                    <div class="cloud cloud-1"></div>
+                    <div class="cloud cloud-2"></div>
+                    <div class="cloud cloud-3"></div>
+                </div>
+            </div>
+            <div class="title-hero-silhouette">
+                <div class="hero-figure">
+                    <!-- ヒーローシルエット（CSSで描画） -->
+                    <div class="hero-head"></div>
+                    <div class="hero-body"></div>
+                    <div class="hero-arms"></div>
+                    <div class="hero-legs"></div>
+                </div>
+            </div>
+            <div class="title-logo">
+                <div class="title-main">一円の奇跡</div>
+                <div class="title-sub">✦ Penny Hero's Journey ✦</div>
+                <div class="title-coin-accent">
+                    <div class="big-coin">
+                        <span>¥1</span>
+                    </div>
+                </div>
+            </div>
+            <div class="title-menu">
+                <button class="title-btn title-btn-primary" id="start-new-game">
+                    <i class="fas fa-play"></i>
+                    <span>新しい冒険</span>
+                </button>
+                <button class="title-btn title-btn-secondary" id="continue-game" disabled>
+                    <i class="fas fa-book-open"></i>
+                    <span>続きから</span>
+                </button>
+                <button class="title-btn title-btn-tertiary" id="open-settings">
+                    <i class="fas fa-cog"></i>
+                    <span>設定</span>
+                </button>
+                <button class="title-btn title-btn-tertiary" id="open-credits">
+                    <i class="fas fa-info-circle"></i>
+                    <span>クレジット</span>
+                </button>
+            </div>
+            <div class="title-footer">
+                <div class="title-version">Ver. 1.0.0</div>
+                <div class="title-copyright">© 2026 Penny Hero Studio</div>
+            </div>
+        </div>
+
+        <!-- ========== オープニング画面 ========== -->
+        <div id="opening-screen" class="screen opening-screen">
+            <div class="opening-bg"></div>
+            <div class="opening-content">
+                <div class="opening-text" id="opening-text"></div>
+                <div class="opening-skip" id="opening-skip">タップでスキップ →</div>
+            </div>
+        </div>
+
+        <!-- ========== メインゲーム画面 ========== -->
+        <div id="main-screen" class="screen main-screen">
+            
+            <!-- 上部ステータスバー -->
+            <header class="game-header">
+                <div class="player-info">
+                    <div class="player-avatar">
+                        <div class="avatar-ring"></div>
+                        <div class="avatar-image" id="player-avatar-image">
+                            <!-- 動的にアバター描画 -->
+                        </div>
+                        <div class="player-level-badge" id="player-level-badge">Lv.1</div>
+                    </div>
+                    <div class="player-stats">
+                        <div class="player-name" id="player-name">ペニー</div>
+                        <div class="exp-bar-container">
+                            <div class="exp-bar">
+                                <div class="exp-bar-fill" id="exp-bar-fill"></div>
+                                <div class="exp-bar-shine"></div>
+                            </div>
+                            <div class="exp-text" id="exp-text">0 / 100 EXP</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="money-display">
+                    <div class="money-icon">
+                        <div class="yen-coin-small">
+                            <span>¥</span>
+                        </div>
+                    </div>
+                    <div class="money-amount" id="money-amount">1</div>
+                </div>
+            </header>
+
+            <!-- HPバー＆アクションバー -->
+            <div class="action-bar-container">
+                <div class="hp-container">
+                    <div class="hp-label">
+                        <i class="fas fa-heart"></i>
+                        <span>HP</span>
+                    </div>
+                    <div class="hp-bar">
+                        <div class="hp-bar-fill" id="hp-bar-fill"></div>
+                        <div class="hp-bar-text" id="hp-bar-text">100 / 100</div>
+                    </div>
+                </div>
+                <div class="mp-container">
+                    <div class="mp-label">
+                        <i class="fas fa-star"></i>
+                        <span>MP</span>
+                    </div>
+                    <div class="mp-bar">
+                        <div class="mp-bar-fill" id="mp-bar-fill"></div>
+                        <div class="mp-bar-text" id="mp-bar-text">20 / 20</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ステージ情報 -->
+            <div class="stage-info">
+                <div class="stage-info-left">
+                    <div class="stage-area" id="stage-area">始まりの町</div>
+                    <div class="stage-number" id="stage-number">ステージ 1-1</div>
+                </div>
+                <div class="stage-info-right">
+                    <div class="stage-progress">
+                        <span id="enemies-defeated">0</span>
+                        <span class="slash">/</span>
+                        <span id="enemies-required">10</span>
+                    </div>
+                    <div class="stage-progress-label">討伐数</div>
+                </div>
+            </div>
+
+            <!-- バトルエリア（メイン） -->
+            <div class="battle-area" id="battle-area">
+                <!-- 背景レイヤー -->
+                <div class="battle-bg-layer" id="battle-bg-layer">
+                    <div class="battle-bg-sky" id="battle-bg-sky"></div>
+                    <div class="battle-bg-far" id="battle-bg-far"></div>
+                    <div class="battle-bg-mid" id="battle-bg-mid"></div>
+                    <div class="battle-bg-near" id="battle-bg-near"></div>
+                    <div class="battle-bg-ground" id="battle-bg-ground"></div>
+                </div>
+                
+                <!-- パーティクルキャンバス -->
+                <canvas id="particle-canvas" class="particle-canvas"></canvas>
+                
+                <!-- 敵表示エリア -->
+                <div class="enemy-container" id="enemy-container">
+                    <div class="enemy-shadow"></div>
+                    <div class="enemy-sprite" id="enemy-sprite">
+                        <!-- 動的に敵を描画 -->
+                    </div>
+                    <div class="enemy-info">
+                        <div class="enemy-name" id="enemy-name">スライム</div>
+                        <div class="enemy-hp-bar">
+                            <div class="enemy-hp-fill" id="enemy-hp-fill"></div>
+                            <div class="enemy-hp-text" id="enemy-hp-text">20/20</div>
+                        </div>
+                    </div>
+                    <div class="damage-numbers" id="damage-numbers"></div>
+                </div>
+
+                <!-- プレイヤーキャラクター -->
+                <div class="player-container" id="player-container">
+                    <div class="player-shadow"></div>
+                    <div class="player-sprite" id="player-sprite">
+                        <!-- 動的にプレイヤーを描画 -->
+                    </div>
+                </div>
+
+                <!-- タップインジケーター -->
+                <div class="tap-indicator" id="tap-indicator">
+                    <div class="tap-indicator-ring"></div>
+                    <div class="tap-indicator-text">TAP!</div>
+                </div>
+
+                <!-- コンボ表示 -->
+                <div class="combo-display" id="combo-display">
+                    <div class="combo-number" id="combo-number">0</div>
+                    <div class="combo-label">COMBO</div>
+                </div>
+
+                <!-- クリティカル演出 -->
+                <div class="critical-flash" id="critical-flash"></div>
+            </div>
+
+            <!-- スキルバー -->
+            <div class="skill-bar" id="skill-bar">
+                <button class="skill-slot" data-skill="0">
+                    <div class="skill-icon">
+                        <i class="fas fa-fist-raised"></i>
+                    </div>
+                    <div class="skill-cooldown"></div>
+                    <div class="skill-name">パンチ</div>
+                </button>
+                <button class="skill-slot locked" data-skill="1">
+                    <div class="skill-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="skill-lock">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="skill-name">電撃</div>
+                </button>
+                <button class="skill-slot locked" data-skill="2">
+                    <div class="skill-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="skill-lock">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="skill-name">炎</div>
+                </button>
+                <button class="skill-slot locked" data-skill="3">
+                    <div class="skill-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <div class="skill-lock">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="skill-name">氷結</div>
+                </button>
+                <button class="skill-slot locked" data-skill="4">
+                    <div class="skill-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="skill-lock">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="skill-name">聖光</div>
+                </button>
+            </div>
+
+            <!-- 下部ナビゲーション -->
+            <nav class="bottom-nav">
+                <button class="nav-btn" data-tab="battle">
+                    <i class="fas fa-khanda"></i>
+                    <span>戦闘</span>
+                </button>
+                <button class="nav-btn" data-tab="shop">
+                    <i class="fas fa-store"></i>
+                    <span>ショップ</span>
+                    <div class="nav-badge" id="shop-badge"></div>
+                </button>
+                <button class="nav-btn nav-btn-center" data-tab="quest">
+                    <i class="fas fa-scroll"></i>
+                    <span>クエスト</span>
+                    <div class="nav-badge" id="quest-badge">!</div>
+                </button>
+                <button class="nav-btn" data-tab="inventory">
+                    <i class="fas fa-briefcase"></i>
+                    <span>装備</span>
+                </button>
+                <button class="nav-btn" data-tab="menu">
+                    <i class="fas fa-bars"></i>
+                    <span>メニュー</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- ========== ショップ画面 ========== -->
+        <div id="shop-screen" class="screen shop-screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>ショップ</h2>
+                <div class="money-display-small">
+                    <span class="yen-mark">¥</span>
+                    <span id="shop-money">1</span>
+                </div>
+            </header>
+            <div class="shop-tabs">
+                <button class="shop-tab active" data-shop-tab="weapons">
+                    <i class="fas fa-sword"></i>
+                    <span>武器</span>
+                </button>
+                <button class="shop-tab" data-shop-tab="armor">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>防具</span>
+                </button>
+                <button class="shop-tab" data-shop-tab="items">
+                    <i class="fas fa-flask"></i>
+                    <span>道具</span>
+                </button>
+                <button class="shop-tab" data-shop-tab="special">
+                    <i class="fas fa-gem"></i>
+                    <span>特殊</span>
+                </button>
+            </div>
+            <div class="shop-content" id="shop-content">
+                <!-- 動的生成 -->
+            </div>
+        </div>
+
+        <!-- ========== クエスト画面 ========== -->
+        <div id="quest-screen" class="screen quest-screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>クエスト</h2>
+                <div class="quest-count" id="quest-count">0/0</div>
+            </header>
+            <div class="quest-tabs">
+                <button class="quest-tab active" data-quest-tab="main">
+                    <i class="fas fa-star"></i>
+                    <span>メイン</span>
+                </button>
+                <button class="quest-tab" data-quest-tab="side">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>サブ</span>
+                </button>
+                <button class="quest-tab" data-quest-tab="daily">
+                    <i class="fas fa-calendar-day"></i>
+                    <span>デイリー</span>
+                </button>
+                <button class="quest-tab" data-quest-tab="achievements">
+                    <i class="fas fa-trophy"></i>
+                    <span>実績</span>
+                </button>
+            </div>
+            <div class="quest-content" id="quest-content">
+                <!-- 動的生成 -->
+            </div>
+        </div>
+
+        <!-- ========== インベントリ/装備画面 ========== -->
+        <div id="inventory-screen" class="screen inventory-screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>装備 & アイテム</h2>
+            </header>
+            <div class="player-preview">
+                <div class="preview-character" id="preview-character">
+                    <!-- プレイヤー立ち絵 -->
+                </div>
+                <div class="preview-stats">
+                    <div class="stat-row">
+                        <span class="stat-name"><i class="fas fa-fist-raised"></i> 攻撃力</span>
+                        <span class="stat-value" id="stat-atk">1</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name"><i class="fas fa-shield"></i> 防御力</span>
+                        <span class="stat-value" id="stat-def">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name"><i class="fas fa-heart"></i> 最大HP</span>
+                        <span class="stat-value" id="stat-maxhp">100</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name"><i class="fas fa-star"></i> 最大MP</span>
+                        <span class="stat-value" id="stat-maxmp">20</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name"><i class="fas fa-bolt"></i> クリ率</span>
+                        <span class="stat-value" id="stat-crit">5%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="equipment-slots">
+                <div class="eq-slot" data-slot="weapon">
+                    <div class="eq-slot-icon">
+                        <i class="fas fa-sword"></i>
+                    </div>
+                    <div class="eq-slot-info">
+                        <div class="eq-slot-name">武器</div>
+                        <div class="eq-slot-item" id="eq-weapon">素手</div>
+                    </div>
+                </div>
+                <div class="eq-slot" data-slot="armor">
+                    <div class="eq-slot-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="eq-slot-info">
+                        <div class="eq-slot-name">防具</div>
+                        <div class="eq-slot-item" id="eq-armor">ぼろ布</div>
+                    </div>
+                </div>
+                <div class="eq-slot" data-slot="accessory">
+                    <div class="eq-slot-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <div class="eq-slot-info">
+                        <div class="eq-slot-name">アクセサリ</div>
+                        <div class="eq-slot-item" id="eq-accessory">なし</div>
+                    </div>
+                </div>
+            </div>
+            <div class="inventory-tabs">
+                <button class="inv-tab active" data-inv-tab="all">すべて</button>
+                <button class="inv-tab" data-inv-tab="weapon">武器</button>
+                <button class="inv-tab" data-inv-tab="armor">防具</button>
+                <button class="inv-tab" data-inv-tab="accessory">装飾</button>
+                <button class="inv-tab" data-inv-tab="consumable">消耗品</button>
+            </div>
+            <div class="inventory-grid" id="inventory-grid">
+                <!-- 動的生成 -->
+            </div>
+        </div>
+
+        <!-- ========== メニュー画面 ========== -->
+        <div id="menu-screen" class="screen menu-screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>メニュー</h2>
+            </header>
+            <div class="menu-list">
+                <button class="menu-item" data-menu="stage-select">
+                    <div class="menu-item-icon">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">ステージ選択</div>
+                        <div class="menu-item-desc">クリア済みステージに挑戦</div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="menu-item" data-menu="gacha">
+                    <div class="menu-item-icon gacha-icon">
+                        <i class="fas fa-dice"></i>
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">運命のガチャ</div>
+                        <div class="menu-item-desc">レアアイテムが手に入るかも？</div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="menu-item" data-menu="stats">
+                    <div class="menu-item-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">戦績</div>
+                        <div class="menu-item-desc">冒険の記録を見る</div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="menu-item" data-menu="codex">
+                    <div class="menu-item-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">図鑑</div>
+                        <div class="menu-item-desc">出会った敵やアイテム</div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="menu-item" data-menu="save">
+                    <div class="menu-item-icon">
+                        <i class="fas fa-save"></i>
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">セーブ</div>
+                        <div class="menu-item-desc">進行状況を保存</div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="menu-item" data-menu="settings">
+                    <div class="menu-item-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">設定</div>
+                        <div class="menu-item-desc">サウンド・表示設定</div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="menu-item menu-item-danger" data-menu="title">
+                    <div class="menu-item-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">タイトルに戻る</div>
+                        <div class="menu-item-desc">進行はセーブされます</div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ========== ガチャ画面 ========== -->
+        <div id="gacha-screen" class="screen gacha-screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="menu">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>運命のガチャ</h2>
+            </header>
+            <div class="gacha-content">
+                <div class="gacha-machine">
+                    <div class="gacha-machine-top">
+                        <div class="gacha-glass">
+                            <div class="gacha-ball" data-rarity="N"></div>
+                            <div class="gacha-ball" data-rarity="R"></div>
+                            <div class="gacha-ball" data-rarity="SR"></div>
+                            <div class="gacha-ball" data-rarity="SSR"></div>
+                            <div class="gacha-ball" data-rarity="N"></div>
+                            <div class="gacha-ball" data-rarity="R"></div>
+                        </div>
+                    </div>
+                    <div class="gacha-machine-bottom">
+                        <div class="gacha-slot"></div>
+                    </div>
+                </div>
+                <div class="gacha-info">
+                    <div class="gacha-rates">
+                        <div class="rate-row"><span class="rarity-ssr">SSR</span><span>1%</span></div>
+                        <div class="rate-row"><span class="rarity-sr">SR</span><span>9%</span></div>
+                        <div class="rate-row"><span class="rarity-r">R</span><span>30%</span></div>
+                        <div class="rate-row"><span class="rarity-n">N</span><span>60%</span></div>
+                    </div>
+                </div>
+                <div class="gacha-buttons">
+                    <button class="gacha-btn gacha-btn-single" id="gacha-single">
+                        <div class="gacha-btn-label">1回引く</div>
+                        <div class="gacha-btn-price">¥100</div>
+                    </button>
+                    <button class="gacha-btn gacha-btn-ten" id="gacha-ten">
+                        <div class="gacha-btn-label">10連ガチャ</div>
+                        <div class="gacha-btn-price">¥900</div>
+                        <div class="gacha-btn-bonus">お得！</div>
+                    </button>
+                </div>
+            </div>
+            <!-- ガチャ演出オーバーレイ -->
+            <div class="gacha-animation-overlay" id="gacha-animation-overlay">
+                <div class="gacha-animation-content" id="gacha-animation-content">
+                    <!-- 動的 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ステージ選択画面 ========== -->
+        <div id="stage-select-screen" class="screen stage-select-screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="menu">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>ステージ選択</h2>
+            </header>
+            <div class="stage-map" id="stage-map">
+                <!-- 動的生成 -->
+            </div>
+        </div>
+
+        <!-- ========== 図鑑画面 ========== -->
+        <div id="codex-screen" class="screen codex-screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="menu">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>図鑑</h2>
+            </header>
+            <div class="codex-tabs">
+                <button class="codex-tab active" data-codex-tab="enemies">
+                    <i class="fas fa-dragon"></i>
+                    <span>敵</span>
+                </button>
+                <button class="codex-tab" data-codex-tab="items">
+                    <i class="fas fa-gem"></i>
+                    <span>アイテム</span>
+                </button>
+                <button class="codex-tab" data-codex-tab="skills">
+                    <i class="fas fa-bolt"></i>
+                    <span>スキル</span>
+                </button>
+            </div>
+            <div class="codex-content" id="codex-content">
+                <!-- 動的生成 -->
+            </div>
+        </div>
+
+        <!-- ========== 戦績画面 ========== -->
+        <div id="stats-screen" class="screen stats-screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="menu">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>戦績</h2>
+            </header>
+            <div class="stats-content" id="stats-content">
+                <!-- 動的生成 -->
+            </div>
+        </div>
+
+        <!-- ========== 設定画面 ========== -->
+        <div id="settings-screen" class="screen settings-screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="prev">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>設定</h2>
+            </header>
+            <div class="settings-content">
+                <div class="setting-group">
+                    <div class="setting-group-title">サウンド</div>
+                    <div class="setting-item">
+                        <span>BGM</span>
+                        <label class="switch">
+                            <input type="checkbox" id="setting-bgm" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span>効果音</span>
+                        <label class="switch">
+                            <input type="checkbox" id="setting-se" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span>BGM音量</span>
+                        <input type="range" min="0" max="100" value="50" id="setting-bgm-volume" class="range-slider">
+                    </div>
+                    <div class="setting-item">
+                        <span>SE音量</span>
+                        <input type="range" min="0" max="100" value="70" id="setting-se-volume" class="range-slider">
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <div class="setting-group-title">表示</div>
+                    <div class="setting-item">
+                        <span>ダメージ表示</span>
+                        <label class="switch">
+                            <input type="checkbox" id="setting-damage" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span>パーティクル</span>
+                        <label class="switch">
+                            <input type="checkbox" id="setting-particles" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span>画面揺れ</span>
+                        <label class="switch">
+                            <input type="checkbox" id="setting-shake" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span>バイブレーション</span>
+                        <label class="switch">
+                            <input type="checkbox" id="setting-vibration" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <div class="setting-group-title">データ</div>
+                    <button class="setting-btn" id="setting-reset">
+                        <i class="fas fa-trash"></i>
+                        データをリセット
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== クレジット画面 ========== -->
+        <div id="credits-screen" class="screen credits-screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="title">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>クレジット</h2>
+            </header>
+            <div class="credits-content">
+                <div class="credits-scroll">
+                    <div class="credits-title">一円の奇跡</div>
+                    <div class="credits-subtitle">Penny Hero's Journey</div>
+                    <div class="credits-section">
+                        <div class="credits-role">原案・企画</div>
+                        <div class="credits-name">Penny Hero Studio</div>
+                    </div>
+                    <div class="credits-section">
+                        <div class="credits-role">プログラミング</div>
+                        <div class="credits-name">AI Developer</div>
+                    </div>
+                    <div class="credits-section">
+                        <div class="credits-role">グラフィック</div>
+                        <div class="credits-name">CSS / SVG Art</div>
+                    </div>
+                    <div class="credits-section">
+                        <div class="credits-role">スペシャルサンクス</div>
+                        <div class="credits-name">プレイしてくれたあなた</div>
+                    </div>
+                    <div class="credits-message">
+                        <p>このゲームは、</p>
+                        <p>たった一円しか持っていなくても、</p>
+                        <p>大きな夢と希望を持って</p>
+                        <p>冒険できる物語です。</p>
+                        <br>
+                        <p>どんなに小さな始まりでも、</p>
+                        <p>諦めずに進み続ければ、</p>
+                        <p>きっと奇跡は起こる。</p>
+                        <br>
+                        <p>ありがとう。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========== 汎用モーダル ========== -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content" id="modal-content">
+            <!-- 動的 -->
+        </div>
+    </div>
+
+    <!-- ========== トースト通知 ========== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ========== ポップアップテキスト（ゲット表示等） ========== -->
+    <div id="popup-text-container" class="popup-text-container"></div>
+
+    <!-- ========== レベルアップオーバーレイ ========== -->
+    <div id="levelup-overlay" class="levelup-overlay">
+        <div class="levelup-content">
+            <div class="levelup-bg-rays"></div>
+            <div class="levelup-title">LEVEL UP!</div>
+            <div class="levelup-level">
+                <span>Lv.</span>
+                <span id="levelup-level-num">2</span>
+            </div>
+            <div class="levelup-stats" id="levelup-stats">
+                <!-- 動的 -->
+            </div>
+            <button class="levelup-continue">タップして続ける</button>
+        </div>
+    </div>
+
+    <!-- ========== ボス警告 ========== -->
+    <div id="boss-warning" class="boss-warning">
+        <div class="boss-warning-text">
+            <div class="boss-warning-main">WARNING!</div>
+            <div class="boss-warning-sub">強敵が現れた！</div>
+        </div>
+    </div>
+
+    <!-- ========== ステージクリア画面 ========== -->
+    <div id="stage-clear-overlay" class="stage-clear-overlay">
+        <div class="stage-clear-content">
+            <div class="stage-clear-stars">
+                <div class="clear-star clear-star-1"><i class="fas fa-star"></i></div>
+                <div class="clear-star clear-star-2"><i class="fas fa-star"></i></div>
+                <div class="clear-star clear-star-3"><i class="fas fa-star"></i></div>
+            </div>
+            <div class="stage-clear-title">STAGE CLEAR!</div>
+            <div class="stage-clear-rewards" id="stage-clear-rewards">
+                <!-- 動的 -->
+            </div>
+            <button class="stage-clear-btn" id="stage-clear-btn">次へ</button>
+        </div>
+    </div>
+
+    <!-- ========== ゲームオーバー画面 ========== -->
+    <div id="gameover-overlay" class="gameover-overlay">
+        <div class="gameover-content">
+            <div class="gameover-title">やられてしまった...</div>
+            <div class="gameover-message">でも、一円少年は決して諦めない</div>
+            <div class="gameover-buttons">
+                <button class="gameover-btn gameover-retry" id="gameover-retry">
+                    <i class="fas fa-redo"></i>
+                    リトライ
+                </button>
+                <button class="gameover-btn gameover-return" id="gameover-return">
+                    <i class="fas fa-home"></i>
+                    町に戻る
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScriptファイル（順番重要） -->
+    <script src="js/data/enemies.js"></script>
+    <script src="js/data/items.js"></script>
+    <script src="js/data/stages.js"></script>
+    <script src="js/data/skills.js"></script>
+    <script src="js/data/quests.js"></script>
+    <script src="js/data/story.js"></script>
+    
+    <script src="js/utils/audio.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    
+    <script src="js/engine/particles.js"></script>
+    <script src="js/engine/animator.js"></script>
+    <script src="js/engine/renderer.js"></script>
+    
+    <script src="js/systems/player.js"></script>
+    <script src="js/systems/combat.js"></script>
+    <script src="js/systems/inventory.js"></script>
+    <script src="js/systems/shop.js"></script>
+    <script src="js/systems/gacha.js"></script>
+    <script src="js/systems/quest.js"></script>
+    
+    <script src="js/ui/screens.js"></script>
+    <script src="js/ui/hud.js"></script>
+    <script src="js/ui/modals.js"></script>
+    <script src="js/ui/notifications.js"></script>
+    <script src="js/ui/effects.js"></script>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>
